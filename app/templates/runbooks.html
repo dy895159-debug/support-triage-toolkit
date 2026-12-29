@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Troubleshooting runbooks</h1>
+<p>Short version here; the full step-by-step runbooks (commands, expected output, customer replies, escalation rules)
+live in <code>docs/runbooks/</code> in the GitHub repo.</p>
+<table class="tickets"><tr><th>#</th><th>Runbook</th><th>Use it when</th></tr>
+{% for n,title,when in runbooks %}<tr><td>{{ n }}</td><td><b>{{ title }}</b></td><td>{{ when }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

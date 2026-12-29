@@ -1,0 +1,30 @@
+
+== Tickets by status ==
+status | tickets
+Resolved | 3
+Open | 2
+In Progress | 2
+Escalated | 1
+
+== Tickets by category ==
+category | tickets
+Website / SaaS | 2
+Hardware / Performance | 2
+Security / Phishing | 1
+Reporting / SQL | 1
+Networking / VPN | 1
+Account Access / MFA | 1
+
+== Average resolution hours by category (resolved only) ==
+category | resolved | avg_hours
+Reporting / SQL | 1 | 26.0
+Hardware / Performance | 2 | 3.5
+
+== Open / in-progress P1-P2 needing attention ==
+id | title | priority | status | created
+INC-2602 | Member cannot sign in to online banking after phone upgrade — MFA codes not arriving | P2 | In Progress | 2026-12-28T15:03:00
+INC-2605 | Suspicious email asking to 'verify payroll details' | P1 | Escalated | 2026-12-28T16:44:00
+INC-2604 | Cannot connect to company VPN from home | P2 | In Progress | 2026-12-29T08:05:00
+INC-2601 | Client website returns error and leads are being lost | P1 | Open | 2026-12-29T09:12:00
+
+CSVs written to outputs/sql-reports

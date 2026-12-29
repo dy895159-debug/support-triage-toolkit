@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ t.id }} — {{ t.title }}{% endblock %}
+{% block body %}
+<p><a href="/">← Back to queue</a></p>
+<h1>{{ t.id }} · {{ t.title }}</h1>
+<p><span class="pri pri-{{ t.priority }}">{{ t.priority }}</span> <b>{{ t.status }}</b> ·
+{{ t.category }} · via {{ t.channel }} · {{ t.created[:10] }} · assignee: {{ t.assignee }}</p>
+<h2>Requester’s problem</h2><p>{{ t.summary }}</p>
+<h2>Technician notes (simulated)</h2><p>{{ t.notes }}</p>
+{% if t.resolution_hours %}<p><b>Resolution time:</b> {{ t.resolution_hours }} hours</p>{% endif %}
+<p class="muted">In a live interview, walk through: how you verified the requester, the first three checks you ran,
+what each result ruled in/out, what you fixed vs escalated, and the exact words of your closing message.</p>
+{% endblock %}

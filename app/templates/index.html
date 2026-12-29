@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Help-desk dashboard <small style="font-size:.45em;color:#666">(simulated queue)</small></h1>
+<section class="cards">
+  <div class="card"><b>{{ stats.total }}</b><span>Total tickets</span></div>
+  <div class="card"><b>{{ stats.open }}</b><span>Open / in progress</span></div>
+  <div class="card danger"><b>{{ stats.p1p2_open }}</b><span>Open P1–P2</span></div>
+  <div class="card"><b>{{ stats.resolved }}</b><span>Resolved</span></div>
+  <div class="card danger"><b>{{ stats.escalated }}</b><span>Escalated</span></div>
+</section>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search title, summary, ID…">
+  <select name="category"><option value="">All categories</option>
+    {% for c in categories %}<option {% if c==cat %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <button>Filter</button>
+</form>
+<p class="muted">Priority mix: {% for k,v in by_priority|dictsort %}{{ k }} × {{ v }}&nbsp; {% endfor %}</p>
+<table class="tickets"><tr><th>ID</th><th>Ticket</th><th>Category</th><th>Pri</th><th>Status</th><th>Channel</th></tr>
+{% for t in tickets %}
+<tr><td><a href="/ticket/{{ t.id }}">{{ t.id }}</a></td>
+<td>{{ t.title }}<br><small>{{ t.summary }}</small></td>
+<td>{{ t.category }}</td><td><span class="pri pri-{{ t.priority }}">{{ t.priority }}</span></td>
+<td>{{ t.status }}</td><td>{{ t.channel }}</td></tr>
+{% else %}<tr><td colspan="6">No tickets match that filter.</td></tr>{% endfor %}
+</table>
+{% endblock %}

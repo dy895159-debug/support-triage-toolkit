@@ -1,0 +1,12 @@
+Triage analysis for LAPTOP-DEMO-01 (2026-12-29T10:15:00)
+==============================================================================
+[CRITICAL] P2  Disk C: nearly full (96% used)
+           Only 11.2 GB free. Slowdowns, update and app failures likely. See Runbook 03.
+[WARNING ] P3  63 system errors in last 24h
+           Top sources: Service Control Manager (31), DNS Client Events (18). Correlate before closing as 'noise'.
+[INFO    ] P4  A reboot is pending
+           Updates may be waiting. Schedule with the user — do not force it.
+==============================================================================
+3 finding(s).
+Tickets CSV written: outputs/tickets-from-triage.csv
+HTML report written: outputs/triage-report-sample.html

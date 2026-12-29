@@ -1,0 +1,13 @@
+{
+  "computer_name": "LAPTOP-DEMO-01",
+  "generated_at": "2026-12-29T10:15:00",
+  "os": {"caption": "Microsoft Windows 11 Pro (SIMULATED SAMPLE DATA)", "free_memory_percent": 38},
+  "disks": [
+    {"drive": "C:", "used_percent": 96, "free_gb": 11.2},
+    {"drive": "D:", "used_percent": 54, "free_gb": 210.0}
+  ],
+  "network": {"gateway_reachable": true, "dns_ok": true, "internet_ok": true, "gateway_ms": 3},
+  "website": {"url": "https://www.example-brokerage.test", "dns_ok": true, "https_status": 200, "cert_days_remaining": 41},
+  "events": {"errors_24h": 63, "top_sources": [{"source": "Service Control Manager", "count": 31}, {"source": "DNS Client Events", "count": 18}]},
+  "security": {"firewall_on": true, "defender_on": true, "pending_reboot": true}
+}

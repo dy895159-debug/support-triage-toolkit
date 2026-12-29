@@ -1,0 +1,13 @@
+Thanks for calling the simulated service desk. Press:
+  1 — Account sign-in help
+  2 — Billing / account questions
+  3 — Technical problem with a device or app
+You chose: Technical problem with a device or app
+
+Technical help. Press:
+  1 — Website or app not working
+  2 — Slow device / cannot connect
+You chose: Website or app not working
+
+Simulated outcome: ticket INC created from Runbook 01 (website down). Priority P1 because service is down.
+Interaction log — path: root -> tech -> end_runbook1 | DTMF: 3,1

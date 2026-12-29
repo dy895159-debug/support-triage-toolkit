@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Support Triage Toolkit{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/">Support Triage Toolkit</a>
+<nav><a href="/">Dashboard</a> <a href="/runbooks">Runbooks</a></nav>
+</div></header>
+<main class="wrap">{% block body %}{% endblock %}</main>
+<footer class="wrap">Simulated help-desk lab — fictional data, no real company systems connected.
+Built by Daniel Young · <a href="https://github.com/dy895159-debug/support-triage-toolkit">GitHub</a></footer>
+</body></html>
