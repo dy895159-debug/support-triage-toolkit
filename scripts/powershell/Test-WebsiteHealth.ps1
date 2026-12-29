@@ -35,7 +35,7 @@ try {
     if ($cert) { $certExpiry = $cert.NotAfter; $certDays = [int]($cert.NotAfter - (Get-Date)).TotalDays }
     $resp.Close()
 } catch {
-    # A 4xx/5xx still comes back as an exception in .NET — read the status off it if present.
+    # A 4xx/5xx still comes back as an exception in .NET - read the status off it if present.
     if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode }
     $statusText = $_.Exception.Message
 }
@@ -51,6 +51,7 @@ try {
     CertificateDaysLeft = $certDays
     Interpretation    = if (@($dnsRecords).Count -eq 0) { "FAIL at DNS: the name does not resolve. Check the record with the host/DNS provider. (Runbook 01)" }
                         elseif ($status -eq 200) { "Site answers 200 over HTTPS. Sister check: view-source/redirects in a browser, then check the app layer." }
-                        elseif ($status -ge 400) { "DNS fine, site responding with HTTP $status — server/app issue. Capture exact status + time for the platform team." }
+                        elseif ($status -ge 400) { "DNS fine, site responding with HTTP $status - server/app issue. Capture exact status + time for the platform team." }
                         else { "No HTTPS response. Check hosting/server status with evidence (time, status, DNS result) attached." }
 }
+

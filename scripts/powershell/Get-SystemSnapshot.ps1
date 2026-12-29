@@ -42,3 +42,4 @@ try {
     Write-Warning "Get-SystemSnapshot failed: $($_.Exception.Message)"
     throw
 }
+

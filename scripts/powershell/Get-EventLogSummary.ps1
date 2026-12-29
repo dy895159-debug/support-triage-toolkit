@@ -25,7 +25,7 @@ function Get-GroupedErrors ([string]$LogName) {
             ForEach-Object { [pscustomobject]@{ Source=$_.Name; Count=$_.Count } }
         return @{ Total=@($events).Count; TopSources=@($groups) }
     } catch {
-        # Get-WinEvent throws when there are zero matching events — that is a result, not a crash.
+        # Get-WinEvent throws when there are zero matching events - that is a result, not a crash.
         return @{ Total=0; TopSources=@() }
     }
 }
@@ -42,3 +42,4 @@ $app    = Get-GroupedErrors 'Application'
     AppTop         = $app.TopSources
     Guidance       = "Read the top source first. A single repeating error (e.g. one failing service) is a ticket; 200 one-offs is usually noise from one bad hour."
 }
+

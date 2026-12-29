@@ -31,7 +31,7 @@ $ErrorActionPreference = 'Continue'
 $here = $PSScriptRoot
 
 if (-not $Full -and -not $Quick) {
-    Write-Host "`n=== Support Triage — choose a mode ===" -ForegroundColor Cyan
+    Write-Host "`n=== Support Triage - choose a mode ===" -ForegroundColor Cyan
     Write-Host "  [1] Quick  (system + network)          - fastest first look"
     Write-Host "  [2] Full   (+ events, security, site)  - recommended for a new ticket"
     $choice = Read-Host "Enter 1 or 2 (default 2)"
@@ -53,7 +53,7 @@ if ($Full) {
     $events   = Invoke-ScriptSafe "Event log summary (24h)" { & (Join-Path $here 'Get-EventLogSummary.ps1') }
     $security = Invoke-ScriptSafe "Security posture"        { & (Join-Path $here 'Get-SecurityPosture.ps1') }
     if ($WebsiteUrl) {
-        $website = Invoke-ScriptSafe "Website health: $WebsiteUrl" { & (Join-Path $here 'Test-WebsiteHealth.ps1' -Url $WebsiteUrl) }
+        $website = Invoke-ScriptSafe "Website health: $WebsiteUrl" { & (Join-Path $here 'Test-WebsiteHealth.ps1') -Url $WebsiteUrl }
     }
 }
 
@@ -101,7 +101,7 @@ $html | Set-Content -Path $htmlPath -Encoding UTF8
 
 # Human-readable copy for pasting straight into a ticket.
 $lines = @(
-    "SUPPORT TRIAGE REPORT — $env:COMPUTERNAME — $($report.GeneratedAt) (Mode: $($report.Mode))",
+    "SUPPORT TRIAGE REPORT - $env:COMPUTERNAME - $($report.GeneratedAt) (Mode: $($report.Mode))",
     ("OS: {0} | CPU: {1} | RAM free: {2}% | Uptime: {3} day(s)" -f $system.OS, $system.CPU, $system.MemoryFreePercent, $system.UptimeDays),
     "Disks: " + (($system.Disks | ForEach-Object { "$($_.Drive) $($_.UsedPercent)% used ($($_.FreeGB) GB free)" }) -join '; '),
     "Network: $($network.Interpretation)",
@@ -114,3 +114,5 @@ $lines | Set-Content -Path $txtPath -Encoding UTF8
 $lines | ForEach-Object { Write-Host $_ }
 
 Write-Host "`nSaved:`n  $jsonPath`n  $htmlPath`n  $txtPath" -ForegroundColor Green
+
+

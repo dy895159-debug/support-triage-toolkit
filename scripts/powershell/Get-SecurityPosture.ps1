@@ -3,7 +3,7 @@
   Quick endpoint security posture: firewall profiles, Defender status, pending reboot.
 .DESCRIPTION
   Technician use: before you close any ticket on a user's machine, confirm the basics
-  are on — firewall on, antivirus/Defender healthy, no update reboot being ignored.
+  are on - firewall on, antivirus/Defender healthy, no update reboot being ignored.
   READ-ONLY. On machines without Defender tooling this reports "unknown" instead of failing.
 .EXAMPLE
   .\Get-SecurityPosture.ps1
@@ -33,6 +33,7 @@ try {
     Firewall      = @($firewall)
     Defender      = $defender
     PendingReboot = $pendingReboot
-    Guidance      = if ($pendingReboot) { "A reboot is pending: warn the user and schedule it — do not force-restart someone's machine mid-work." }
+    Guidance      = if ($pendingReboot) { "A reboot is pending: warn the user and schedule it - do not force-restart someone's machine mid-work." }
                     else { "No pending reboot recorded." }
 }
+
